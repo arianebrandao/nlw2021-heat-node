@@ -14,7 +14,7 @@ Esse projeto foi desenvolvido durante a semana do evento [DO WHILE 2021](https:/
 
 ## App online para testar
 
-App online: [https://nlwheat-2021.vercel.app](https://nlwheat-2021.vercel.app/). Front-end hospedado no [Vercel](https://vercel.com/), back-end hospedado no [Render](https://render.com) e banco de dados hospedado no [Supabase](https://supabase.com/).
+App online: [https://nlwheat-2021.vercel.app](https://nlwheat-2021.vercel.app/). Front-end hospedado no [Vercel](https://vercel.com/), back-end hospedado no [Render](https://render.com) e banco de dados hospedado no [Neon](https://neon.com/).
 
 ## Projeto
 
@@ -48,25 +48,10 @@ Esse projeto foi desenvolvido com as seguintes tecnologias:
 
 - Clone o repositório
 - Instale as dependências com `yarn`
-- Renomeie o arquivo `.env.example` para `.env` e adicione as variáveis necessárias, o `JWT_SECRET` pode ser gerado aleatoriamente. Para rodar com um banco de dados em localhost, altere o arquivo `prisma/schema.prisma`:
-  
-  `datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
-}`
-
-para:
-
-`
-datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
-}
-`
-
+- Renomeie o arquivo `.env.example` para `.env` e adicione as variáveis necessárias, o `JWT_SECRET` pode ser gerado aleatoriamente. Para a `DATABASE_URL`, crie um banco Postgres no [Neon](https://neon.com/docs) e use a connection string "pooled" (host com `-pooler`, com `?sslmode=require&pgbouncer=true`). O schema em `prisma/schema.prisma` já é Postgres — nenhuma alteração nele é necessária.
 - Altere no arquivo `public/index.html`, o código: `const socket = io("https://nlw-heat.onrender.com/")` para o endereço onde 
 irá rodar esse backend, se for localhost, altere para: `const socket = io("http://localhost:4000")`
-- Importe as tabelas do SQLite com `yarn prisma migrate dev`
+- Crie as tabelas no Neon com a connection string "direct" (sem `-pooler`): `DATABASE_URL=<direct> yarn prisma migrate deploy`
 - Inicie o servidor com `yarn dev`
 
 Agora você pode acessar [`localhost:4000`](http://localhost:4000) do seu navegador.
