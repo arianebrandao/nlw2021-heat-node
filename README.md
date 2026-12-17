@@ -51,7 +51,7 @@ Esse projeto foi desenvolvido com as seguintes tecnologias:
 - Renomeie o arquivo `.env.example` para `.env` e adicione as variáveis necessárias, o `JWT_SECRET` pode ser gerado aleatoriamente. Para a `DATABASE_URL`, crie um banco Postgres no [Neon](https://neon.com/docs) e use a connection string "pooled" (host com `-pooler`, com `?sslmode=require&pgbouncer=true`). O schema em `prisma/schema.prisma` já é Postgres — nenhuma alteração nele é necessária.
 - Altere no arquivo `public/index.html`, o código: `const socket = io("https://nlw-heat.onrender.com/")` para o endereço onde 
 irá rodar esse backend, se for localhost, altere para: `const socket = io("http://localhost:4000")`
-- Crie as tabelas no Neon com a connection string "direct" (sem `-pooler`): `DATABASE_URL=<direct> yarn prisma migrate deploy`
+- Crie as tabelas no Neon executando `yarn prisma migrate deploy`. Em produção, o script `prestart` roda esse mesmo comando automaticamente antes do `yarn start`, usando a `DATABASE_URL` configurada no Render.
 - Inicie o servidor com `yarn dev`
 
 Agora você pode acessar [`localhost:4000`](http://localhost:4000) do seu navegador.
