@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { verify } from 'jsonwebtoken';
+import { verify, TokenExpiredError } from 'jsonwebtoken';
 
 interface IPayload {
   sub: string;
@@ -24,7 +24,11 @@ export function ensureAuthenticated(request: Request, response: Response, next: 
     return next();
 
   } catch (error) {
-    return response.status(401).json({ errorCode: "token.expired" })
+    if (error instanceof TokenExpiredError) {
+      return response.status(401).json({ errorCode: "token.expired" });
+    }
+
+    return response.status(401).json({ errorCode: "token.invalid" });
   }
 
 

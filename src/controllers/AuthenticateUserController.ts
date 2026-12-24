@@ -3,7 +3,11 @@ import { AuthenticateUserService } from '../services/AuthenticateUserService';
 
 class AuthenticateUserController {
   async handle(request: Request, response: Response) {
-    const { code } = request.body;
+    // Defesa em profundidade: o code termina no primeiro '&' (o GitHub anexa
+    // parâmetros como &iss=... ao redirect, RFC 9207).
+    const code = typeof request.body?.code === 'string'
+      ? request.body.code.split('&')[0]
+      : request.body?.code;
 
     const service = new AuthenticateUserService();
 
